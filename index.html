@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghost Writer</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="menubar" role="menubar">
+        <nav class="menu-groups">
+          <div class="menu-item" data-menu="file">
+            <button type="button" class="menu-trigger" data-i18n="menuFile">文件</button>
+            <div class="menu-dropdown" role="menu">
+              <button type="button" class="menu-action" data-action="file-new">
+                <span data-i18n="fileNew">新建</span><kbd>Ctrl+N</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="file-open">
+                <span data-i18n="fileOpen">打开</span><kbd>Ctrl+O</kbd>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="file-save">
+                <span data-i18n="fileSave">保存</span><kbd>Ctrl+S</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="file-save-as">
+                <span data-i18n="fileSaveAs">另存为</span><kbd>Ctrl+Shift+S</kbd>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="file-export-docx">
+                <span data-i18n="fileExportDocx">导出为 Word (.docx)</span>
+              </button>
+              <button type="button" class="menu-action" data-action="file-export-pdf">
+                <span data-i18n="fileExportPdf">导出为 PDF (.pdf)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-menu="edit">
+            <button type="button" class="menu-trigger" data-i18n="menuEdit">编辑</button>
+            <div class="menu-dropdown" role="menu">
+              <button type="button" class="menu-action" data-action="edit-undo">
+                <span data-i18n="editUndo">撤销</span><kbd>Ctrl+Z</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="edit-redo">
+                <span data-i18n="editRedo">重做</span><kbd>Ctrl+Y</kbd>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="edit-find">
+                <span data-i18n="editFind">查找</span><kbd>Ctrl+F</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="edit-replace">
+                <span data-i18n="editReplace">替换</span><kbd>Ctrl+H</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="edit-goto">
+                <span data-i18n="editGoto">跳转到行</span><kbd>Ctrl+G</kbd>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="edit-select-all">
+                <span data-i18n="editSelectAll">全选</span><kbd>Ctrl+A</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-menu="view">
+            <button type="button" class="menu-trigger" data-i18n="menuView">视图</button>
+            <div class="menu-dropdown" role="menu">
+              <button type="button" class="menu-action" data-action="view-line-numbers">
+                <span class="menu-check-label"><span class="menu-check" id="chk-line-numbers">✓</span><span data-i18n="viewLineNumbers">显示行号</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="view-word-wrap">
+                <span class="menu-check-label"><span class="menu-check" id="chk-word-wrap">✓</span><span data-i18n="viewWordWrap">自动换行</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="view-md-preview">
+                <span class="menu-check-label"><span class="menu-check" id="chk-md-preview">✓</span><span data-i18n="viewLivePreview">实时预览</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="view-debug-sidebar">
+                <span class="menu-check-label"><span class="menu-check" id="chk-debug-sidebar"></span><span data-i18n="viewDebugSidebar">调试侧栏</span></span>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="font-system">
+                <span class="menu-check-label"><span class="menu-check" data-font-check="system">✓</span><span data-i18n="fontSystem">字体：系统默认</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="font-yahei">
+                <span class="menu-check-label"><span class="menu-check" data-font-check="yahei"></span><span data-i18n="fontYahei">字体：微软雅黑</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="font-serif">
+                <span class="menu-check-label"><span class="menu-check" data-font-check="serif"></span><span data-i18n="fontSerif">字体：宋体 / 衬线</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="font-kaiti">
+                <span class="menu-check-label"><span class="menu-check" data-font-check="kaiti"></span><span data-i18n="fontKaiti">字体：楷体 / 文楷</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="font-mono">
+                <span class="menu-check-label"><span class="menu-check" data-font-check="mono"></span><span data-i18n="fontMono">字体：等宽字体</span></span>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="view-zoom-in">
+                <span data-i18n="viewZoomIn">放大字号</span><kbd>Ctrl+=</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="view-zoom-out">
+                <span data-i18n="viewZoomOut">缩小字号</span><kbd>Ctrl+-</kbd>
+              </button>
+              <button type="button" class="menu-action" data-action="view-zoom-reset">
+                <span data-i18n="viewZoomReset">重置字号</span><kbd>Ctrl+0</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-menu="settings">
+            <button type="button" class="menu-trigger" data-i18n="menuSettings">设置</button>
+            <div class="menu-dropdown" role="menu">
+              <button type="button" class="menu-action" data-action="settings-model">
+                <span data-i18n="settingsModel">模型设置</span>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-action" data-action="lang-zh">
+                <span class="menu-check-label"><span class="menu-check" data-lang-check="zh">✓</span><span data-i18n="langZh">语言：中文</span></span>
+              </button>
+              <button type="button" class="menu-action" data-action="lang-en">
+                <span class="menu-check-label"><span class="menu-check" data-lang-check="en"></span><span data-i18n="langEn">Language: English</span></span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="menubar-right">
+          <div class="file-meta">
+            <span id="file-name" class="file-name">未命名草稿</span>
+            <span id="dirty-indicator" class="dirty-dot" hidden></span>
+          </div>
+          <span id="completion-status" class="status-pill" data-state="idle">就绪</span>
+        </div>
+      </header>
+
+      <div id="find-replace-bar" class="find-bar" hidden>
+        <div class="find-row">
+          <input id="find-input" type="text" class="find-input" placeholder="查找内容" />
+          <span id="find-count" class="find-count"></span>
+          <button id="btn-find-case" type="button" class="find-toggle" title="区分大小写">Aa</button>
+          <button id="btn-find-word" type="button" class="find-toggle" title="全词匹配">W</button>
+          <button id="btn-find-regex" type="button" class="find-toggle" title="正则表达式">.*</button>
+          <button id="btn-find-prev" type="button" class="btn btn-sm" data-i18n="findPrev">上一个</button>
+          <button id="btn-find-next" type="button" class="btn btn-sm" data-i18n="findNext">下一个</button>
+          <button id="btn-close-find" type="button" class="btn-icon" aria-label="Close">×</button>
+        </div>
+        <div id="replace-row" class="find-row">
+          <input id="replace-input" type="text" class="find-input" placeholder="替换为" />
+          <button id="btn-replace-one" type="button" class="btn btn-sm" data-i18n="replaceOne">替换</button>
+          <button id="btn-replace-all" type="button" class="btn btn-sm" data-i18n="replaceAll">全部替换</button>
+        </div>
+      </div>
+
+      <div id="workspace" class="workspace">
+        <main id="editor-host" class="editor-host"></main>
+        <aside id="debug-sidebar" class="debug-sidebar" hidden>
+          <div class="debug-header">
+            <span class="debug-title" data-i18n="debugTitle">续写调试</span>
+            <div class="debug-header-actions">
+              <button id="btn-clear-debug" type="button" class="btn-link" data-i18n="debugClear">清空</button>
+              <button id="btn-close-debug" type="button" class="btn-icon" aria-label="Close">×</button>
+            </div>
+          </div>
+          <div id="debug-meta" class="debug-meta" data-i18n="debugWaiting">等待续写请求…</div>
+          <div class="debug-sections">
+            <section class="debug-section">
+              <div class="debug-section-title" data-i18n="debugRequest">原始请求（Prompt / Payload）</div>
+              <pre id="debug-request" class="debug-pre"></pre>
+            </section>
+            <section class="debug-section">
+              <div class="debug-section-title" data-i18n="debugRawResponse">原始响应（Raw Response）</div>
+              <pre id="debug-raw-response" class="debug-pre"></pre>
+            </section>
+            <section class="debug-section">
+              <div class="debug-section-title" data-i18n="debugCleanResponse">截断清洗后（Sanitized Output）</div>
+              <pre id="debug-clean-response" class="debug-pre"></pre>
+            </section>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <button id="file-path" type="button" class="status-path" title="">未保存草稿</button>
+        <span id="doc-stats">字符 0 · 行数 1</span>
+        <span id="cursor-pos">行 1, 列 1</span>
+        <span id="eol-mode">LF</span>
+        <span>UTF-8</span>
+        <span id="status-message" class="status-message"></span>
+      </footer>
+
+      <div id="drop-overlay" class="drop-overlay" hidden>
+        <span data-i18n="dropToOpen">松开鼠标即可打开该文件</span>
+      </div>
+    </div>
+
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-header">
+          <h2 data-i18n="settingsTitle">模型设置</h2>
+          <button id="btn-close-settings" type="button" class="btn-icon" aria-label="Close">×</button>
+        </div>
+
+        <label class="field">
+          <span data-i18n="cfgProvider">模式</span>
+          <select id="cfg-provider" name="provider">
+            <option value="openai_compatible" data-i18n="providerOpenai">OpenAI 兼容 / 本地端点</option>
+            <option value="mock" data-i18n="providerMock">本地模拟流</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="cfgEndpoint">接口地址</span>
+          <input id="cfg-endpoint" name="endpoint" type="url" placeholder="https://openrouter.ai/api/v1 或 http://localhost:11434/v1" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="cfgModel">模型名称</span>
+          <input id="cfg-model" name="model" type="text" placeholder="qwen2.5:7b" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="cfgApiKey">API Key</span>
+          <input id="cfg-api-key" name="apiKey" type="password" placeholder="本地服务可留空" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span data-i18n="cfgDebounce">防抖延迟 (ms)</span>
+            <input id="cfg-debounce" name="debounceMs" type="number" min="100" max="3000" step="50" />
+          </label>
+          <label class="field">
+            <span data-i18n="cfgTtft">首字超时 (ms)</span>
+            <input id="cfg-ttft" name="ttftTimeoutMs" type="number" min="500" max="30000" step="500" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span data-i18n="cfgContext">上下文字符数</span>
+            <input id="cfg-context" name="maxContextChars" type="number" min="200" max="16000" step="100" />
+          </label>
+          <label class="field">
+            <span data-i18n="cfgMaxTokens">最大续写 Token</span>
+            <input id="cfg-max-tokens" name="maxTokens" type="number" min="16" max="512" step="16" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label-row">
+            <span data-i18n="cfgPrompt">续写 Prompt</span>
+            <button id="btn-reset-prompt" type="button" class="btn-link" data-i18n="resetPrompt">恢复默认</button>
+          </span>
+          <textarea id="cfg-system-prompt" name="systemPrompt" rows="5"></textarea>
+        </label>
+
+        <div id="connection-test-result" class="test-result" hidden></div>
+
+        <div class="dialog-actions">
+          <button id="btn-test-connection" type="button" class="btn" data-i18n="testConnection">测试连接</button>
+          <div class="dialog-actions-right">
+            <button id="btn-cancel-settings" type="button" class="btn" data-i18n="cancel">取消</button>
+            <button type="submit" class="btn btn-primary" data-i18n="apply">应用</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="goto-dialog" class="goto-dialog">
+      <form id="goto-form" method="dialog">
+        <div class="dialog-header">
+          <h2 data-i18n="gotoTitle">跳转到行</h2>
+          <button id="btn-close-goto" type="button" class="btn-icon" aria-label="Close">×</button>
+        </div>
+        <label class="field">
+          <span data-i18n="gotoLineLabel">行号</span>
+          <input id="goto-line-input" type="number" min="1" step="1" required />
+        </label>
+        <div class="dialog-actions dialog-actions-end">
+          <button id="btn-cancel-goto" type="button" class="btn" data-i18n="cancel">取消</button>
+          <button type="submit" class="btn btn-primary" data-i18n="gotoSubmit">跳转</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+[package]
+name = "ghost-writer"
+version = "0.1.0"
+description = "Single-file real-time ghost completion editor"
+authors = ["Ghost Writer"]
+edition = "2021"
+
+[lib]
+name = "ghost_writer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+tokio-util = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+futures-util = "0.3"
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+rfd = "0.15"
+pulldown-cmark = "0.13"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
